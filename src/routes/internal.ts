@@ -57,12 +57,17 @@ function filterCatalog(query: SearchQuery): CatalogEntry[] {
   });
 }
 
-function paginate(results: CatalogEntry[], start: number, size: number): {
+function paginate(
+  results: CatalogEntry[],
+  start: number,
+  size: number
+): {
   items: CatalogEntry[];
   nextCursor?: string;
 } {
   const slice = results.slice(start, start + size);
-  const nextCursor = start + size < results.length ? String(start + size) : undefined;
+  const nextCursor =
+    start + size < results.length ? String(start + size) : undefined;
   return { items: slice, nextCursor };
 }
 
