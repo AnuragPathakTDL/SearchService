@@ -2,7 +2,6 @@ import fp from "fastify-plugin";
 import type { FastifyInstance } from "fastify";
 import {
   searchQuerySchema,
-  searchResponseSchema,
   type SearchQuery,
   type SearchResponse,
 } from "../schemas/search";
@@ -93,9 +92,6 @@ export default fp(async function internalRoutes(fastify: FastifyInstance) {
   fastify.get("/search", {
     schema: {
       querystring: searchQuerySchema,
-      response: {
-        200: searchResponseSchema,
-      },
     },
     handler: async (request) => {
       const query = searchQuerySchema.parse(request.query);
